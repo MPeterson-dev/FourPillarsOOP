@@ -1,0 +1,14 @@
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\bin\Debug\net10.0\InheritanceDemo.exe
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\bin\Debug\net10.0\InheritanceDemo.deps.json
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\bin\Debug\net10.0\InheritanceDemo.runtimeconfig.json
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\bin\Debug\net10.0\InheritanceDemo.dll
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\bin\Debug\net10.0\InheritanceDemo.pdb
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.AssemblyInfoInputs.cache
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.AssemblyInfo.cs
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.csproj.CoreCompileInputs.cache
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.dll
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\refint\InheritanceDemo.dll
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.pdb
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\InheritanceDemo.genruntimeconfig.cache
+C:\Users\matth\OneDrive\Desktop\My Projects\FourPillarsOOP\four-pillars-oop-site\InheritanceDemo\obj\Debug\net10.0\ref\InheritanceDemo.dll
