@@ -27,54 +27,54 @@ const catCode = `public class Cat : Animal
     }
 }`;
 
-const programCode = `var jack = new Dog();
+const programCode = `var dog = new Dog();
 var cat = new Cat();
 
-jack.Eat();
-jack.Bark();
+dog.Eat();
+dog.Bark();
 cat.Eat();
 cat.Meow();`;
 
-const incomingRecordCode = `public class IncomingRecord
+const patientVisitCode = `public class PatientVisit
 {
-    public string RecordId { get; set; } = "";
-    public string SourceSystem { get; set; } = "";
+    public string FirstName { get; set; } = "";
+    public string LastName { get; set; } = "";
+    public string ReasonForVisit { get; set; } = "";
 
-    public string GetTrackingLabel()
+    public string GetVisitSummary()
     {
-        return $"{RecordId} from {SourceSystem}";
+        return $"{FirstName} {LastName} is here for {ReasonForVisit}.";
     }
 }`;
 
-const labResultCode = `public class LabResult : IncomingRecord
+const johnDoeVisitCode = `public class JohnDoeVisit : PatientVisit
 {
-    public string TestName { get; set; } = "";
+    public JohnDoeVisit()
+    {
+        FirstName = "John";
+        LastName = "Doe";
+        ReasonForVisit = "an annual checkup";
+    }
 }`;
 
-const visitSummaryCode = `public class VisitSummary : IncomingRecord
+const janeDoeVisitCode = `public class JaneDoeVisit : PatientVisit
 {
-    public string Department { get; set; } = "";
+    public JaneDoeVisit()
+    {
+        FirstName = "Jane";
+        LastName = "Doe";
+        ReasonForVisit = "a follow-up appointment";
+    }
 }`;
 
-const recordsProgramCode = `var labResult = new LabResult
-{
-    RecordId = "LAB-101",
-    SourceSystem = "Demo Lab",
-    TestName = "Complete Blood Count"
-};
+const visitProgramCode = `var johnVisit = new JohnDoeVisit();
+var janeVisit = new JaneDoeVisit();
 
-var visitSummary = new VisitSummary
-{
-    RecordId = "VISIT-205",
-    SourceSystem = "Demo Hospital",
-    Department = "Emergency"
-};
+Console.WriteLine(johnVisit.GetVisitSummary());
+Console.WriteLine(janeVisit.GetVisitSummary());`;
 
-Console.WriteLine($"{labResult.GetTrackingLabel()} — {labResult.TestName}");
-Console.WriteLine($"{visitSummary.GetTrackingLabel()} — {visitSummary.Department}");`;
-
-const recordsOutput = `LAB-101 from Demo Lab — Complete Blood Count
-VISIT-205 from Demo Hospital — Emergency`;
+const visitOutput = `John Doe is here for an annual checkup.
+Jane Doe is here for a follow-up appointment.`;
 </script>
 
 <template>
@@ -105,20 +105,20 @@ VISIT-205 from Demo Hospital — Emergency`;
     </div>
 
     <div v-if="selectedExample === 'simple'">
-      <h2>Animal Class</h2>
+      <h2>Animal Class (Base Class)</h2>
       <p>
         The parent class is Animal with a function called <code>Eat()</code>.
         Each subclass (Dog and Cat) inherits this method.
       </p>
       <pre><code>{{ animalCode }}</code></pre>
 
-      <h2>Dog Class</h2>
+      <h2>Dog Class (Derived Class)</h2>
       <pre><code>{{ dogCode }}</code></pre>
 
-      <h2>Cat Class</h2>
+      <h2>Cat Class (Derived Class)</h2>
       <pre><code>{{ catCode }}</code></pre>
 
-      <h2>Program.cs</h2>
+      <h2>Program Execution</h2>
       <pre><code>{{ programCode }}</code></pre>
 
       <p>
@@ -133,35 +133,33 @@ VISIT-205 from Demo Hospital — Emergency`;
     </div>
 
     <div v-else-if="selectedExample === 'complex'">
-      <h2>Tracking Incoming Health Records</h2>
+      <h2>Patient Visits</h2>
       <p>
-        A health information exchange may receive lab results and visit
-        summaries from different systems. Both kinds of incoming records need
-        the same tracking information.
+        John Doe and Jane Doe are visiting the same clinic for different
+        reasons. Both visits use the same properties and summary method.
       </p>
 
-      <h3>IncomingRecord.cs</h3>
-      <pre><code>{{ incomingRecordCode }}</code></pre>
+      <h3>PatientVisit Class</h3>
+      <pre><code>{{ patientVisitCode }}</code></pre>
 
-      <h3>LabResult.cs</h3>
-      <pre><code>{{ labResultCode }}</code></pre>
+      <h3>JohnDoeVisit Class</h3>
+      <pre><code>{{ johnDoeVisitCode }}</code></pre>
 
-      <h3>VisitSummary.cs</h3>
-      <pre><code>{{ visitSummaryCode }}</code></pre>
+      <h3>JaneDoeVisit Class</h3>
+      <pre><code>{{ janeDoeVisitCode }}</code></pre>
 
-      <h3>Program.cs</h3>
-      <pre><code>{{ recordsProgramCode }}</code></pre>
+      <h3>Program Execution</h3>
+      <pre><code>{{ visitProgramCode }}</code></pre>
 
       <p>
-        Both classes inherit <code>RecordId</code>, <code>SourceSystem</code>,
-        and <code>GetTrackingLabel()</code> from <code>IncomingRecord</code>.
-        <code>LabResult</code> adds <code>TestName</code>, and
-        <code>VisitSummary</code> adds <code>Department</code>. If the tracking
-        label format changes, you can update it once in the base class.
+        Both derived classes inherit <code>FirstName</code>,
+        <code>LastName</code>, <code>ReasonForVisit</code>, and
+        <code>GetVisitSummary()</code> from <code>PatientVisit</code>. The same
+        method reads the values from whichever visit calls it.
       </p>
 
       <h3>Console output</h3>
-      <pre><code>{{ recordsOutput }}</code></pre>
+      <pre><code>{{ visitOutput }}</code></pre>
     </div>
   </section>
 </template>
