@@ -85,6 +85,11 @@ Jane Doe is here for a follow-up appointment.`;
       <code>Animal</code> is the base class, and <code>Dog and Cat</code> is the
       derived class.
     </p>
+    <p>
+      <strong>Purpose:</strong> Lets related classes share properties and
+      methods from a base class. Each derived class can reuse that code and add
+      its own behavior.
+    </p>
 
     <div class="example-buttons" aria-label="Inheritance examples">
       <button
