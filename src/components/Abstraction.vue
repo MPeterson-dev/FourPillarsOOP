@@ -3,25 +3,34 @@ import { ref } from "vue";
 
 const selectedExample = ref(null);
 
-const coffeeMachineCode = `public class CoffeeMachine
-{
-    public void MakeCoffee()
-    {
-        HeatWater();
-        Console.WriteLine("Coffee is ready.");
-    }
+const restaurantProgramCode = `var customer = new Customer();
+var restaurant = new Restaurant();
 
-    private void HeatWater()
+string confirmation = customer.OrderFood(restaurant, "Cheeseburger");
+// confirmation contains "Cheeseburger is ready."`;
+
+const customerCode = `public class Customer
+{
+    public string OrderFood(Restaurant restaurant, string food)
     {
-        Console.WriteLine("Heating water...");
+        return restaurant.PrepareFood(food);
     }
 }`;
 
-const coffeeProgramCode = `var machine = new CoffeeMachine();
-machine.MakeCoffee();`;
+const restaurantCode = `public class Restaurant
+{
+    public string PrepareFood(string food)
+    {
+        return food == "Cheeseburger"
+            ? "Cheeseburger is ready."
+            : "That item is not on the menu.";
+    }
+}`;
 
-const coffeeOutput = `Heating water...
-Coffee is ready.`;
+const labProgramCode = `ILabResultProvider labResults = new SampleLabResultProvider();
+
+string result = labResults.GetLabResult("P-101");
+// result contains "John Doe | Blood type: O positive"`;
 
 const interfaceCode = `public interface ILabResultProvider
 {
@@ -40,27 +49,18 @@ const providerCode = `public class SampleLabResultProvider : ILabResultProvider
         return "No lab result found.";
     }
 }`;
-
-const labProgramCode = `ILabResultProvider labResults = new SampleLabResultProvider();
-
-string result = labResults.GetLabResult("P-101");
-Console.WriteLine(result);`;
 </script>
 
 <template>
   <section>
     <h1>Abstraction</h1>
+
     <p>
-      Abstraction simplifies a complex system by hiding implementation details
-      and exposing only the essential features needed to use it. It lets
-      programmers work at different levels of detail, such as calling a function
-      without needing to know how its code works.
+      <strong>Purpose:</strong> Abstraction lets the calling code ask for what
+      it needs while leaving the details to the method. A customer orders a
+      cheeseburger, and the restaurant handles how to prepare it.
     </p>
-    <p>
-      <strong>Purpose:</strong> Abstraction gives callers a simple way to use a
-      feature while hiding the details of how it works. The caller needs to know
-      what to ask for, what to provide, and what to expect back.
-    </p>
+
     <div class="example-buttons" role="group" aria-label="Abstraction examples">
       <button
         type="button"
@@ -80,46 +80,44 @@ Console.WriteLine(result);`;
     </div>
 
     <div v-if="selectedExample === 'simple'">
-      <h2>Making Coffee</h2>
+      <h2>Ordering Food</h2>
+
+      <h3>Program Execution</h3>
+      <pre><code>{{ restaurantProgramCode }}</code></pre>
+
+      <h3>Customer Class</h3>
+      <pre><code>{{ customerCode }}</code></pre>
+
+      <h3>Restaurant Class</h3>
+      <pre><code>{{ restaurantCode }}</code></pre>
+
       <p>
-        The caller asks the machine to make coffee with
-        <code>MakeCoffee()</code>. The machine handles the steps, including
-        heating the water.
+        <code>OrderFood()</code> passes the request to the restaurant. In this
+        demo, the restaurant checks its menu and returns a message. If you later
+        add a kitchen queue inside <code>PrepareFood()</code>, the program can
+        still place an order with the same
+        <code>customer.OrderFood(restaurant, "Cheeseburger")</code> call.
       </p>
-
-      <h3>CoffeeMachine.cs</h3>
-      <pre><code>{{ coffeeMachineCode }}</code></pre>
-
-      <h3>Program.cs</h3>
-      <pre><code>{{ coffeeProgramCode }}</code></pre>
-
-      <h3>Console output</h3>
-      <pre><code>{{ coffeeOutput }}</code></pre>
     </div>
 
     <div v-else-if="selectedExample === 'complex'">
       <h2>Looking Up a Lab Result</h2>
-      <p>
-        A chart screen can ask for a lab result by patient ID. The interface
-        defines what the screen can ask for, and the provider handles the
-        lookup.
-      </p>
 
-      <h3>ILabResultProvider.cs</h3>
-      <pre><code>{{ interfaceCode }}</code></pre>
-
-      <h3>SampleLabResultProvider.cs</h3>
-      <pre><code>{{ providerCode }}</code></pre>
-
-      <h3>Program.cs</h3>
+      <h3>Program Execution</h3>
       <pre><code>{{ labProgramCode }}</code></pre>
 
-      <h3>Console output</h3>
-      <pre><code>John Doe | Blood type: O positive</code></pre>
+      <h3>ILabResultProvider Interface</h3>
+      <pre><code>{{ interfaceCode }}</code></pre>
+
+      <h3>SampleLabResultProvider Class</h3>
+      <pre><code>{{ providerCode }}</code></pre>
 
       <p>
-        If you later use a provider that calls a lab API, the caller can still
-        ask for the result with <code>GetLabResult("P-101")</code>.
+        The caller gives <code>GetLabResult()</code> a patient ID and gets a
+        result back as text. The interface defines that contract, and the
+        provider decides how to find the result. If you switch from sample data
+        to a lab API, you can use a different provider and keep the same
+        <code>GetLabResult("P-101")</code> call.
       </p>
     </div>
   </section>
